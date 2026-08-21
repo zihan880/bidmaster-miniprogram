@@ -1,0 +1,117 @@
+<!-- 搜索页 - 关键词搜索和高级筛选 -->
+<view class="page-container">
+  <!-- 搜索框 -->
+  <view class="search-section">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input 
+        class="search-input" 
+        placeholder="搜索招标公告..." 
+        value="{{keywords}}"
+        bindinput="onInput"
+        confirm-type="search"
+        bindconfirm="onSearch"
+      />
+      <text wx:if="{{keywords}}" class="btn-clear" bindtap="onClear">清除</text>
+    </view>
+    <button class="btn btn-primary btn-search" bindtap="onSearch">搜索</button>
+  </view>
+
+  <!-- 高级筛选 -->
+  <view class="filter-section">
+    <view class="filter-title">高级筛选</view>
+    
+    <!-- 分类筛选 -->
+    <view class="filter-group">
+      <text class="filter-label">招标类型</text>
+      <view class="filter-options">
+        <view 
+          wx:for="{{categories}}" 
+          wx:key="*this"
+          class="filter-option {{filters.category === item ? 'active' : ''}}"
+          data-filter="category"
+          data-value="{{item}}"
+          bindtap="onFilterChange"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 地区筛选 -->
+    <view class="filter-group">
+      <text class="filter-label">所在地区</text>
+      <view class="filter-options">
+        <picker range="{{regions}}" bindchange="onRegionChange">
+          <view class="filter-option">
+            {{filters.region || '请选择地区'}}
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 预算筛选 -->
+    <view class="filter-group">
+      <text class="filter-label">预算范围</text>
+      <picker range="{{budgetRanges}}" range-key="label" bindchange="onBudgetChange" value="{{currentBudgetIndex}}">
+        <view class="filter-option">
+          {{budgetRanges[currentBudgetIndex].label}}
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 排序选项 -->
+  <view class="sort-section">
+    <text 
+      class="sort-item {{filters.sortBy === 'deadline' ? 'active' : ''}}"
+      data-sort="deadline"
+      bindtap="onSortChange"
+    >截止时间</text>
+    <text 
+      class="sort-item {{filters.sortBy === 'budget' ? 'active' : ''}}"
+      data-sort="budget"
+      bindtap="onSortChange"
+    >预算金额</text>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="result-list" wx:if="{{hasSearched}}">
+    <view class="result-header">
+      找到 {{bidList.length}} 条相关招标信息
+    </view>
+    
+    <block wx:if="{{!loading}}">
+      <view 
+        wx:for="{{bidList}}" 
+        wx:key="id"
+        class="bid-card"
+        data-id="{{item.id}}"
+        bindtap="onBidTap"
+      >
+        <view class="bid-header">
+          <text class="bid-title">{{item.title}}</text>
+          <text class="bid-status">{{item.status}}</text>
+        </view>
+        <view class="bid-meta">
+          <text class="meta-item"><text class="meta-icon">📍</text>{{item.region}}</text>
+          <text class="meta-item"><text class="meta-icon">💰</text>{{item.budget}}</text>
+        </view>
+        <view class="bid-footer">
+          <text class="bid-deadline">截止时间：{{item.deadline}}</text>
+          <view class="bid-actions">
+            <view class="btn-detail" catchtap="onBidTap" data-id="{{item.id}}">详情</view>
+            <view class="btn-subscribe" catchtap="onSubscribeTap" data-id="{{item.id}}">订阅</view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{loading}}" class="loading-container">
+      <text>正在搜索...</text>
+    </view>
+
+    <view wx:if="{{!loading && bidList.length === 0}}" class="empty-state">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无相关招标信息</text>
+    </view>
+  </view>
+</view>

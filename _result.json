@@ -1,0 +1,12 @@
+{
+  "issues": [],
+  "pages_completed": [
+    "首页(index)",
+    "搜索页(search)",
+    "详情页(detail)",
+    "订阅页(subscribe)",
+    "个人中心(profile)"
+  ],
+  "status": "成功",
+  "total_lines": 1623
+}

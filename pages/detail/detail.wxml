@@ -1,0 +1,112 @@
+<!-- 详情页 - 招标详情和AI分析 -->
+<view class="page-container">
+  <view wx:if="{{loading}}" class="loading-container">
+    <text>加载中...</text>
+  </view>
+
+  <block wx:else>
+    <!-- 招标基本信息 -->
+    <view class="bid-header-card">
+      <view class="bid-title">{{bid.title}}</view>
+      <view class="bid-status">{{bid.status}}</view>
+      
+      <view class="bid-meta">
+        <view class="meta-item">
+          <view class="meta-label">所在地区</view>
+          <view class="meta-value">📍 {{bid.region}}</view>
+        </view>
+        <view class="meta-item">
+          <view class="meta-label">预算金额</view>
+          <view class="meta-value">💰 {{bid.budget}}</view>
+        </view>
+        <view class="meta-item">
+          <view class="meta-label">截止时间</view>
+          <view class="meta-value">⏰ {{bid.deadline}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 标签 -->
+    <view class="tags-section">
+      <text 
+        wx:for="{{bid.tags}}" 
+        wx:key="*this"
+        class="tag-item"
+      >{{item}}</text>
+    </view>
+
+    <!-- 招标描述 -->
+    <view class="content-card">
+      <view class="card-title">招标描述</view>
+      <view class="card-content">{{bid.description}}</view>
+    </view>
+
+    <!-- 招标单位 -->
+    <view class="content-card">
+      <view class="card-title">招标单位</view>
+      <view class="card-content">{{bid.publisher}}</view>
+    </view>
+
+    <!-- 资质要求 -->
+    <view class="content-card">
+      <view class="card-title">资质要求</view>
+      <view wx:for="{{bid.requirements}}" wx:key="*this" class="requirement-item">
+        <view class="requirement-num">{{index + 1}}</view>
+        <view class="requirement-text">{{item}}</view>
+      </view>
+    </view>
+
+    <!-- AI分析 -->
+    <view class="ai-section" wx:if="{{!analysisLoading}}">
+      <view class="ai-title">AI 智能分析</view>
+      
+      <view class="ai-score">
+        <view class="score-circle">
+          <text class="score-num">{{aiAnalysis.score}}</text>
+        </view>
+        <view class="score-label">
+          <view class="score-item">综合评分：{{aiAnalysis.score}} 分</view>
+          <view class="score-item">竞争难度：{{aiAnalysis.difficulty}}</view>
+          <view class="score-item">预计竞争：{{aiAnalysis.competition}} 家</view>
+        </view>
+      </view>
+
+      <view class="ai-content">
+        <view>{{aiAnalysis.summary}}</view>
+      </view>
+
+      <view class="ai-list" wx:if="{{aiAnalysis.advantages}}">
+        <view class="ai-list-title">优势分析</view>
+        <text wx:for="{{aiAnalysis.advantages}}" wx:key="*this" class="ai-list-item">{{item}}</text>
+      </view>
+
+      <view class="ai-list" wx:if="{{aiAnalysis.suggestions}}">
+        <view class="ai-list-title">投标建议</view>
+        <text wx:for="{{aiAnalysis.suggestions}}" wx:key="*this" class="ai-list-item">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="content-card" wx:if="{{analysisLoading}}">
+      <view class="card-title">AI 智能分析</view>
+      <view class="card-content" style="text-align: center; color: #999;">正在分析中...</>
+    </view>
+  </block>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar" wx:if="{{bid}}">
+    <view class="btn-group">
+      <view class="btn-icon" bindtap="onCall">
+        <text>📞</text>
+        <text>联系</text>
+      </view>
+      <view class="btn-icon" bindtap="onSave">
+        <text>⭐</text>
+        <text>收藏</text>
+      </view>
+    </view>
+    <button 
+      class="btn btn-primary {{isSubscribed ? 'btn-secondary' : ''}}" 
+      bindtap="onSubscribe"
+    >{{isSubscribed ? '已订阅' : '立即订阅'}}</button>
+  </view>
+</view>

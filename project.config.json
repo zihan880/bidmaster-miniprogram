@@ -1,0 +1,14 @@
+{
+  "appid": "wx2761b28abe6161b9",
+  "projectname": "bidmaster-miniprogram",
+  "description": "标大师 - 智能招投标数据订阅服务",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true
+  },
+  "compileType": "miniprogram"
+}

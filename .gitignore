@@ -1,0 +1,6 @@
+# BidMaster 小程序前端
+
+Node modules
+.env
+*.log
+.DS_Store

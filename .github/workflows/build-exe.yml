@@ -1,0 +1,24 @@
+name: Build EXE
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip
+      - run: pip install pyinstaller python-docx Pillow
+      - run: pip install -r requirements.txt
+      - shell: pwsh
+        run: |
+          if (-not (Test-Path scripts)) { New-Item -ItemType Directory -Path scripts }
+          try { Invoke-WebRequest -Uri "https://github.com/notofonts/noto-cjk/raw/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf" -OutFile scripts/NotoSansCJKsc-Regular.otf -TimeoutSec 60 } catch {}
+      - run: pyinstaller bidmaster.spec --noconfirm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BidMaster-exe
+          path: dist/BidMaster.exe

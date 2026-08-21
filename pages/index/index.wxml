@@ -1,0 +1,75 @@
+<!-- 首页 - 招标信息展示 -->
+<view class="page-container">
+  <!-- 搜索栏 -->
+  <view class="search-bar" bindtap="onSearchTap">
+    <view class="search-input-wrapper">
+      <text class="search-icon">🔍</text>
+      <text class="search-input">搜索招标公告...</text>
+    </view>
+  </view>
+
+  <!-- 分类标签 -->
+  <view class="category-tabs">
+    <view 
+      wx:for="{{categories}}" 
+      wx:key="*this"
+      class="category-tab {{currentCategory === item ? 'active' : ''}}"
+      data-category="{{item}}"
+      bindtap="onCategoryTap"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 招标列表 -->
+  <view class="bid-list">
+    <view wx:if="{{loading}}" class="loading-container">
+      <view class="loading-spinner"></view>
+      <text>正在加载...</text>
+    </view>
+
+    <block wx:else>
+      <view 
+        wx:for="{{bidList}}" 
+        wx:key="id"
+        class="bid-card"
+        data-id="{{item.id}}"
+        bindtap="onBidTap"
+      >
+        <view class="bid-header">
+          <text class="bid-title">{{item.title}}</text>
+          <text class="bid-status">{{item.status}}</text>
+        </view>
+
+        <view class="bid-meta">
+          <text class="meta-item">
+            <text class="meta-icon">📍</text>{{item.region}}
+          </text>
+          <text class="meta-item">
+            <text class="meta-icon">💰</text>{{item.budget}}
+          </text>
+          <text class="meta-item">
+            <text class="meta-icon">📋</text>{{item.type}}
+          </text>
+        </view>
+
+        <view class="bid-tags">
+          <text 
+            wx:for="{{item.tags}}" 
+            wx:key="*this"
+            wx:for-item="tag"
+            class="tag tag-blue"
+          >{{tag}}</text>
+        </view>
+
+        <view class="bid-footer">
+          <text class="bid-deadline">截止时间：{{item.deadline}}</text>
+          <view class="bid-actions">
+            <view class="btn-detail" catchtap="onBidTap" data-id="{{item.id}}">详情</view>
+            <view class="btn-subscribe" catchtap="onSubscribeTap" data-id="{{item.id}}">订阅</view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,70 @@
+<!-- 订阅页 - 订阅管理和推送设置 -->
+<view class="page-container">
+  <!-- 推送设置 -->
+  <view class="settings-card">
+    <view class="setting-item">
+      <text class="setting-label">推送通知</text>
+      <switch color="#1a73e8" checked="{{pushEnabled}}" bindchange="onPushSwitch" />
+    </view>
+    
+    <view class="setting-item" wx:if="{{pushEnabled}}">
+      <text class="setting-label">推送时间</text>
+      <picker mode="time" value="{{pushTime}}" bindchange="onTimeChange">
+        <view class="time-picker">{{pushTime}}</view>
+      </picker>
+    </view>
+    
+    <view wx:if="{{pushEnabled}}">
+      <text class="setting-label">推送频率</text>
+      <view class="weekdays">
+        <text 
+          wx:for="{{['周一', '周二', '周三', '周四', '周五', '周六', '周日']}}" 
+          wx:key="*this"
+          class="weekday-btn {{pushDays.includes(item) ? 'active' : ''}}"
+          data-day="{{item}}"
+          bindtap="onDayTap"
+        >{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订阅列表 -->
+  <view class="subscription-list">
+    <view class="setting-item" style="padding: 20rpx 24rpx;">
+      <text class="setting-label" style="font-size: 30rpx; font-weight: 600;">我的订阅</text>
+      <text 
+        class="btn-remove" 
+        style="background: transparent; color: #1a73e8;"
+        bindtap="onClearAll"
+      >清空</text>
+    </view>
+
+    <block wx:if="{{!isLoading}}">
+      <view 
+        wx:for="{{subscriptions}}" 
+        wx:key="id"
+        class="subscription-card"
+      >
+        <view class="sub-info">
+          <view class="sub-keyword">{{item.keyword}}</view>
+          <view class="sub-meta">{{item.region || '全国'}}</view>
+          <view class="sub-count">已匹配 {{item.count || 0}} 条信息</view>
+        </view>
+        <view class="btn-remove" data-id="{{item.id}}" bindtap="onRemoveSubscription">删除</view>
+      </view>
+    </block>
+
+    <view wx:if="{{isLoading}}" class="loading-container">
+      <text>加载中...</text>
+    </view>
+
+    <view wx:if="{{!isLoading && subscriptions.length === 0}}" class="empty-state">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无订阅，去搜索添加吧</text>
+      <button class="btn btn-primary" bindtap="onAddSubscription">去搜索</button>
+    </view>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="add-btn" bindtap="onAddSubscription">+</view>
+</view>
